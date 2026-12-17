@@ -10,7 +10,7 @@
   };
   const P = [
     { name: { es: 'Depósitos y ventas', en: 'Warehouses and sales' },
-      about: { es: 'Plataforma de gestión para el rubro alimenticio. Hice la mayor parte del desarrollo.', en: 'A management platform for the food industry. I did most of the development.' },
+      about: { es: 'Plataforma interna de gestión para el rubro alimenticio, que no llegó a lanzarse. Hice la mayor parte del desarrollo.', en: 'An internal management platform for the food industry, never launched. I did most of the development.' },
       tech: 'NestJS, PostgreSQL, React, Konva',
       stops: [
         { t: { es: 'Mapa del depósito', en: 'Warehouse map' },
