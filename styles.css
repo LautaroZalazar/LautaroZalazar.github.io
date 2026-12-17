@@ -27,6 +27,9 @@ a:hover { color: var(--blue-hi); }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding-block: 1.1rem; }
 .name { font: 800 1.1rem var(--display); }
+nav { order: 3; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .5rem; }
+nav a { color: var(--soft); text-decoration: none; padding: .6rem 0; font-size: .9rem; }
+nav a:hover { color: var(--text); }
 .langs { display: flex; margin-right: -.6rem; }
 .langs button { font: inherit; font-size: .95rem; color: var(--soft); background: none; border: 0; padding: .65rem .6rem; cursor: pointer; }
 .langs button:hover { color: var(--text); }
@@ -39,10 +42,11 @@ a:hover { color: var(--blue-hi); }
 .btn:hover { background: #0F48E0; color: #fff; }
 .plain { font: inherit; color: var(--text); background: none; border: 0; padding: .8rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--blue-hi); text-decoration-thickness: 2px; text-underline-offset: .25em; }
 
-.demo { display: grid; gap: .75rem; scroll-margin-top: 1rem; }
+.sub { margin-top: 1rem; }
+.demo { display: grid; gap: .75rem; margin-top: 1.75rem; }
 .panel { background: var(--panel); border: 2px solid var(--blue); border-radius: 1.25rem; padding: 1.4rem 1.2rem 1.5rem; min-width: 0; }
 .server { border-color: var(--purple); }
-.panel h2 { font-size: 1.45rem; margin-bottom: .45rem; }
+.panel h3 { font-size: 1.45rem; margin-bottom: .45rem; }
 .item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
 #items { margin-top: 1rem; }
 .item small { display: block; font-size: .95rem; color: var(--soft); }
@@ -74,21 +78,26 @@ a:hover { color: var(--blue-hi); }
 #steps.run li:nth-child(4) { animation-delay: .54s; } #steps.run li:nth-child(5) { animation-delay: .72s; }
 @keyframes step { from { opacity: 0; transform: translateY(-.5rem); } }
 
-main > section:nth-of-type(n+3) { padding-top: 5.5rem; }
+main > section:not(.hero) { padding-top: 5rem; }
+.role { font-weight: 700; }
+.tech { font: 400 .97rem/1.6 var(--mono); color: var(--purple-hi); }
+.jobs { margin-top: 1.75rem; }
+.jobs li { display: grid; gap: .6rem 2rem; padding: 1.6rem 0; border-top: 1px solid var(--line); }
+.jobs h3, .edu h3 { font-size: 1.5rem; }
+.jobs p:not(.when) { margin-top: .4rem; }
+.when { font-family: var(--mono); color: var(--soft); }
+
 .blocks { display: grid; gap: .75rem; margin-top: 1.75rem; }
-.block { border-radius: 1.25rem; padding: 1.6rem 1.3rem; display: flex; flex-direction: column; gap: 1.25rem; color: #fff; }
+.block { border-radius: 1.25rem; padding: 1.6rem 1.3rem; display: grid; gap: 1.6rem; align-content: start; }
 .b-back { background: #6B21E8; }
 .b-front { background: #1A50EB; }
-.block h3 { font-size: clamp(1.9rem, 7vw, 2.75rem); }
-.block ul { display: grid; gap: .8rem; font-size: 1.1rem; max-width: 34rem; }
-.tech { font: 400 .97rem/1.6 var(--mono); margin-top: auto; }
+.b-tools { border: 2px solid var(--line); }
+.block h3 { font-size: 1.15rem; }
+.block p { font: 800 clamp(1.45rem, 6vw, 2rem)/1.2 var(--display); letter-spacing: -.02em; margin-top: .5rem; }
 
-.exp { display: grid; gap: 2rem; padding-bottom: 5.5rem; }
-.exp .hint { margin-top: 1rem; }
-.jobs li { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .95rem 0; border-top: 1px solid var(--line); }
-.jobs b { font: 800 1.2rem var(--display); }
-.when { font-family: var(--mono); color: var(--soft); }
-.what { grid-column: 1 / -1; color: var(--soft); }
+.edu { display: grid; gap: 4rem; padding-bottom: 5.5rem; }
+.edu h3 { margin-top: 1.6rem; }
+.edu p { margin-top: .4rem; }
 
 .contact { border-top: 2px solid var(--blue); padding-block: 4rem; }
 .contact h2 { font-size: clamp(2.3rem, 9.5vw, 4.5rem); font-weight: 900; margin-bottom: 1rem; }
@@ -98,8 +107,12 @@ main > section:nth-of-type(n+3) { padding-top: 5.5rem; }
   .hero { padding-block: 4.5rem 5rem; gap: 2.75rem; }
   .demo { grid-template-columns: 1fr 1fr; }
   .panel { padding: 2rem; }
+  nav { order: 0; width: auto; margin-left: auto; margin-right: 1rem; column-gap: 1.6rem; }
+  nav a { font-size: .98rem; }
+  .jobs li { grid-template-columns: 1fr 3fr; }
   .blocks { grid-template-columns: 3fr 2fr; }
   .block { padding: 2.25rem; }
-  .exp { grid-template-columns: 2fr 3fr; gap: 4rem; }
+  .b-tools { grid-column: 1 / -1; grid-template-columns: 3fr 2fr; }
+  .edu { grid-template-columns: 3fr 2fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #steps.run li { animation: none; } }
