@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lautaro Zalazar, desarrollador full stack</title>
+<meta name="description" content="Desarrollador full stack con foco en backend: NestJS, Node.js, React y bases de datos. Córdoba, Argentina.">
+<meta property="og:title" content="Lautaro Zalazar, desarrollador full stack">
+<meta property="og:description" content="Backend con NestJS y Node.js, interfaces con React. Probá una venta en vivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lautarozalazar.github.io/">
+<meta name="theme-color" content="#DCE3F0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='8' y='3' width='20' height='24' fill='%23F7CFD9'/><rect x='4' y='6' width='20' height='24' fill='%232B3FC0'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Idioma: ?lang=es|en, luego la última elección, luego el navegador.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    var l = q || s || (navigator.language || 'es').slice(0, 2);
+    document.documentElement.lang = l === 'es' ? 'es' : 'en';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top wrap">
+  <p class="name">Lautaro Zalazar</p>
+  <div class="langs" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" lang="es-AR">Español</button>
+    <button type="button" data-lang="en" lang="en-US">English</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="intro">
+      <h1>
+        <span lang="es">Desarrollo el backend de tu sistema, y también las pantallas.</span>
+        <span lang="en">I build your system’s backend, and the screens too.</span>
+      </h1>
+      <p class="lead">
+        <span lang="es">Soy desarrollador full stack en Córdoba, Argentina. Trabajo con NestJS, Node.js, React y PostgreSQL, y tomo proyectos freelance.</span>
+        <span lang="en">I’m a full-stack developer in Córdoba, Argentina. I work with NestJS, Node.js, React and PostgreSQL, and I take on freelance projects.</span>
+      </p>
+      <p class="actions">
+        <a class="btn" href="#contacto"><span lang="es">Contactarme</span><span lang="en">Contact me</span></a>
+        <a href="#proyecto"><span lang="es">Ver el proyecto</span><span lang="en">See the project</span></a>
+      </p>
+    </div>
+
+    <div class="demo" aria-labelledby="demo-title">
+      <form class="till" id="till">
+        <h2 id="demo-title"><span lang="es">Probá una venta</span><span lang="en">Try a sale</span></h2>
+        <p class="hint">
+          <span lang="es">Simulación con datos de ejemplo. Sigue las reglas del módulo de ventas que programé para una tienda de ropa.</span>
+          <span lang="en">A simulation with sample data. It follows the rules of the sales module I built for a clothing store.</span>
+        </p>
+        <div id="items" class="items"></div>
+        <label class="check"><input type="checkbox" id="discount"> <span lang="es">Aplicar 10% de descuento</span><span lang="en">Apply a 10% discount</span></label>
+        <p class="error" id="error" role="alert"></p>
+        <div class="till-actions">
+          <button class="btn" type="submit"><span lang="es">Registrar venta</span><span lang="en">Record sale</span></button>
+          <button class="plain" type="button" id="restock"><span lang="es">Reponer stock</span><span lang="en">Restock</span></button>
+        </div>
+      </form>
+      <div class="slips" id="slips" aria-live="polite">
+        <article class="slip pink">
+          <h3><span lang="es">Movimientos de stock</span><span lang="en">Stock movements</span></h3>
+          <div id="moves"></div>
+        </article>
+        <article class="slip white">
+          <h3><span lang="es">Venta</span><span lang="en">Sale</span> <span class="num" id="num"></span></h3>
+          <div id="order"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyecto" class="band">
+    <div class="wrap cols">
+      <div>
+        <h2><span lang="es">El sistema completo: DyM Indumentaria</span><span lang="en">The full system: DyM Indumentaria</span></h2>
+        <p>
+          <span lang="es">Tienda online y panel de administración para un negocio de ropa. Lo desarrollamos entre tres personas; yo hice la mayor parte del backend de stock, ventas y reportes.</span>
+          <span lang="en">An online store and admin panel for a clothing business. Three of us built it; I wrote most of the backend for stock, sales and reports.</span>
+        </p>
+        <p class="stack">NestJS, TypeScript, MongoDB, React, Redux Toolkit, Tailwind CSS</p>
+        <p class="actions">
+          <a href="https://github.com/LautaroZalazar/dym-indumentary-back"><span lang="es">Código del backend</span><span lang="en">Backend code</span></a>
+          <a href="https://github.com/LautaroZalazar/dym-indumentary-front"><span lang="es">Código del frontend</span><span lang="en">Frontend code</span></a>
+        </p>
+      </div>
+      <dl class="parts">
+        <div><dt><span lang="es">Ventas en el local</span><span lang="en">In-store sales</span></dt>
+          <dd><span lang="es">Cada venta valida el stock, calcula descuentos, guarda los medios de pago y registra quién vendió.</span><span lang="en">Each sale checks stock, applies discounts, stores the payment methods and records who sold it.</span></dd></div>
+        <div><dt><span lang="es">Variantes y stock</span><span lang="en">Variants and stock</span></dt>
+          <dd><span lang="es">Stock por talle y color, historial de movimientos y listado de productos por debajo del mínimo.</span><span lang="en">Stock by size and color, a movement history and a list of products below their minimum.</span></dd></div>
+        <div><dt><span lang="es">Importación desde Excel</span><span lang="en">Excel import</span></dt>
+          <dd><span lang="es">Carga productos desde una planilla e informa qué filas tienen errores y por qué.</span><span lang="en">Loads products from a spreadsheet and reports which rows have errors, and why.</span></dd></div>
+        <div><dt><span lang="es">Reportes</span><span lang="en">Reports</span></dt>
+          <dd><span lang="es">Ventas por período, inventario y productos más vendidos.</span><span lang="en">Sales by period, inventory and best-selling products.</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap cols">
+    <div>
+      <h2><span lang="es">En qué puedo ayudarte</span><span lang="en">How I can help</span></h2>
+      <ul class="help">
+        <li><span lang="es">Crear una API o sumar funciones a un backend en NestJS o Node.js.</span><span lang="en">Build an API, or add features to a NestJS or Node.js backend.</span></li>
+        <li><span lang="es">Conectar tu sistema con servicios externos, como Stripe.</span><span lang="en">Connect your system to external services such as Stripe.</span></li>
+        <li><span lang="es">Desarrollar interfaces en React, Next.js o Angular.</span><span lang="en">Build interfaces in React, Next.js or Angular.</span></li>
+        <li><span lang="es">Corregir y mejorar un sistema que ya está en uso.</span><span lang="en">Fix and improve a system that is already in use.</span></li>
+      </ul>
+      <p class="also">
+        <span lang="es">También trabajé con Java, Express, MySQL, MongoDB, Oracle y Supabase.</span>
+        <span lang="en">I have also worked with Java, Express, MySQL, MongoDB, Oracle and Supabase.</span>
+      </p>
+    </div>
+    <div>
+      <h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
+      <ol class="jobs">
+        <li><b>KLG</b><span class="when"><span lang="es">2023 a hoy</span><span lang="en">2023 to present</span></span><span class="what">Full stack: Java, React, Next.js, Angular</span></li>
+        <li><b>The Rocket Code</b><span class="when">2023–2025</span><span class="what"><span lang="es">Backend e integraciones con terceros</span><span lang="en">Backend and third-party integrations</span></span></li>
+        <li><b>Alpex Dynamic</b><span class="when">2024–2025</span><span class="what">Full stack: NestJS, React, PostgreSQL</span></li>
+        <li><b>Qualitas</b><span class="when">2024–2025</span><span class="what">Frontend: Angular</span></li>
+        <li><b>Telfin</b><span class="when">2024</span><span class="what">Frontend: Next.js</span></li>
+        <li><b>CoderHouse</b><span class="when">2022–2024</span><span class="what"><span lang="es">Tutor de React y de backend</span><span lang="en">React and backend tutor</span></span></li>
+      </ol>
+      <p class="also"><span lang="es">El código de estos trabajos es privado.</span><span lang="en">The code from these jobs is private.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto" class="contact">
+  <div class="wrap">
+    <h2><span lang="es">Contame qué necesitás</span><span lang="en">Tell me what you need</span></h2>
+    <p>
+      <span lang="es">Escribime en español o en inglés. Tengo unas 12 horas por semana para proyectos freelance.</span>
+      <span lang="en">Write to me in Spanish or English. I have about 12 hours a week for freelance projects.</span>
+    </p>
+    <p class="mail"><a href="mailto:lautyzalazar10@gmail.com">lautyzalazar10@gmail.com</a></p>
+    <p class="actions">
+      <a href="https://www.linkedin.com/in/lautaroezalazar/">LinkedIn</a>
+      <a href="https://github.com/LautaroZalazar">GitHub</a>
+    </p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
