@@ -10,11 +10,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lautarozalazar.github.io/">
 <meta name="theme-color" content="#050508">
-<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=9de3f57c" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800;900&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=d09172c7">
+<link rel="stylesheet" href="styles.css?v=9de3f57c">
 <script>
   // Idioma: ?lang=es|en, luego la última elección, luego el navegador.
   (function () {
@@ -25,15 +25,15 @@
   })();
 </script>
 </head>
-<body>
+<body data-page="home">
 <a class="skip" href="#main"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
 
 <header class="top wrap">
-  <p class="name">Lautaro Zalazar</p>
+  <a class="name" href="./">Lautaro Zalazar</a>
   <nav aria-label="Secciones / Sections">
+    <a href="recorrido.html"><span lang="es">Recorrido</span><span lang="en">Tour</span></a>
     <a href="#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
     <a href="#tecnologias"><span lang="es">Tecnologías</span><span lang="en">Technologies</span></a>
-    <a href="#formacion"><span lang="es">Formación</span><span lang="en">Education</span></a>
     <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
   </nav>
   <div class="langs" role="group" aria-label="Idioma / Language">
@@ -43,18 +43,36 @@
 </header>
 
 <main id="main">
-  <section class="hero wrap">
-    <h1>
-      <span lang="es">Desarrollador full stack, del <em class="back">backend</em> a las <em class="front">pantallas</em>.</span>
-      <span lang="en">Full-stack developer, from the <em class="back">backend</em> to the <em class="front">screens</em>.</span>
-    </h1>
-    <div class="intro">
+  <section class="hero home-hero wrap">
+    <div>
+      <h1>
+        <span lang="es">Desarrollador full stack, del <em class="back">backend</em> a las <em class="front">pantallas</em>.</span>
+        <span lang="en">Full-stack developer, from the <em class="back">backend</em> to the <em class="front">screens</em>.</span>
+      </h1>
       <p class="lead"><span lang="es">Vivo en Córdoba, Argentina, y trabajo en KLG. Desde 2023 desarrollo sistemas web con distintos equipos: APIs, integraciones e interfaces. También enseñé backend y React en CoderHouse.</span><span lang="en">I live in Córdoba, Argentina, and work at KLG. Since 2023 I have built web systems with different teams: APIs, integrations and interfaces. I have also taught backend and React at CoderHouse.</span></p>
       <p class="actions">
-        <a class="btn" href="#experiencia"><span lang="es">Ver mi experiencia</span><span lang="en">See my experience</span></a>
-        <a href="#demo"><span lang="es">Probar un ejemplo</span><span lang="en">Try an example</span></a>
+        <a class="btn" href="recorrido.html"><span lang="es">Ver el recorrido</span><span lang="en">See the tour</span></a>
+        <a href="#contacto"><span lang="es">Contactarme</span><span lang="en">Contact me</span></a>
       </p>
     </div>
+    <a class="teaser" href="recorrido.html">
+      <span class="teaser-head">
+        <span class="kicker"><span lang="es">Recorrido</span><span lang="en">Tour</span></span>
+        <b><span lang="es">8 problemas reales y cómo los resolví</span><span lang="en">8 real problems and how I solved them</span></b>
+      </span>
+      <div class="syn syn--v" data-syn data-mode="preview" aria-hidden="true"></div>
+      <span class="teaser-go"><span lang="es">Recorrerlo</span><span lang="en">Take the tour</span> →</span>
+    </a>
+  </section>
+
+  <section class="wrap summary" aria-labelledby="sum-title">
+    <h2 id="sum-title" class="visually-hidden"><span lang="es">En resumen</span><span lang="en">In short</span></h2>
+    <dl>
+      <div><dt><span lang="es">Hoy</span><span lang="en">Now</span></dt><dd><span lang="es">Desarrollador full stack en KLG</span><span lang="en">Full-stack developer at KLG</span></dd></div>
+      <div><dt><span lang="es">Foco</span><span lang="en">Focus</span></dt><dd><span lang="es">Backend, integraciones y datos</span><span lang="en">Backend, integrations and data</span></dd></div>
+      <div><dt><span lang="es">Experiencia</span><span lang="en">Experience</span></dt><dd><span lang="es">Más de 3 años en equipos de desarrollo</span><span lang="en">3+ years on development teams</span></dd></div>
+      <div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español nativo, inglés B2</span><span lang="en">Native Spanish, English B2</span></dd></div>
+    </dl>
   </section>
 
   <section id="experiencia" class="wrap" aria-labelledby="exp-title">
@@ -117,34 +135,11 @@
     </ol>
   </section>
 
-  <section id="demo" class="wrap" aria-labelledby="demo-title">
-    <h2 id="demo-title" class="big"><span lang="es">Una venta, de los dos lados</span><span lang="en">One sale, from both sides</span></h2>
-    <p class="hint sub"><span lang="es">Recreé acá las reglas de un módulo de ventas que programé para un comercio. Es una simulación en tu navegador, con datos de ejemplo.</span><span lang="en">Here I recreated the rules of a sales module I built for a retail business. It is a simulation in your browser, with sample data.</span></p>
-    <div class="demo">
-    <form class="panel screen" id="till">
-      <h3><span lang="es">Lo que ve el vendedor</span><span lang="en">What the seller sees</span></h3>
-      <p class="hint"><span lang="es">Registrá una venta con estos datos de ejemplo.</span><span lang="en">Record a sale with this sample data.</span></p>
-      <div id="items"></div>
-      <label class="check"><input type="checkbox" id="discount"> <span lang="es">Aplicar 10% de descuento</span><span lang="en">Apply a 10% discount</span></label>
-      <p class="error" id="error" role="alert"></p>
-      <div class="actions">
-        <button class="btn" type="submit"><span lang="es">Registrar venta</span><span lang="en">Record sale</span></button>
-        <button class="plain" type="button" id="restock"><span lang="es">Reponer stock</span><span lang="en">Restock</span></button>
-      </div>
-    </form>
-    <div class="panel server">
-      <h3><span lang="es">Lo que hace el backend</span><span lang="en">What the backend does</span></h3>
-      <p class="hint"><span lang="es">Cada paso corre solo si el anterior salió bien.</span><span lang="en">Each step runs only if the previous one succeeded.</span></p>
-      <ol id="steps" aria-live="polite"></ol>
-    </div>
-    </div>
-  </section>
-
   <section id="tecnologias" class="wrap" aria-labelledby="tech-title">
     <h2 id="tech-title" class="big"><span lang="es">Tecnologías</span><span lang="en">Technologies</span></h2>
     <div class="blocks">
       <div class="block b-back">
-        <div><h3>Backend</h3><p>Node.js, NestJS, Express, Java</p></div>
+        <div><h3>Backend</h3><p>Node.js, NestJS, Express, Python, Django, Java</p></div>
         <div><h3><span lang="es">Bases de datos</span><span lang="en">Databases</span></h3><p>PostgreSQL, MySQL, MongoDB, Oracle, Supabase</p></div>
       </div>
       <div class="block b-front">
@@ -187,6 +182,7 @@
     </p>
   </div>
 </footer>
-<script src="app.js?v=d09172c7"></script>
+<script src="app.js?v=9de3f57c"></script>
+<script src="tour.js?v=9de3f57c"></script>
 </body>
 </html>

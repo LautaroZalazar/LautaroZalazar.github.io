@@ -26,7 +26,9 @@ a:hover { color: var(--blue-hi); }
 .hint { color: var(--soft); }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding-block: 1.1rem; }
-.name { font: 800 1.1rem var(--display); }
+.name { font: 800 1.1rem var(--display); text-decoration: none; }
+.kicker { font: 600 .85rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--blue-hi); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 nav { order: 3; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .5rem; }
 nav a { color: var(--soft); text-decoration: none; padding: .6rem 0; font-size: .9rem; }
 nav a:hover { color: var(--text); }
@@ -99,6 +101,73 @@ main > section:not(.hero) { padding-top: 5rem; }
 .edu h3 { margin-top: 1.6rem; }
 .edu p { margin-top: .4rem; }
 
+/* Portada: resumen + vista previa del recorrido */
+.home-hero .lead { margin-top: 1.75rem; }
+.teaser { display: grid; gap: 1.1rem; padding: 1.4rem 1.2rem; border-radius: 1.25rem; text-decoration: none; color: var(--text);
+  background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(135deg, var(--purple), var(--blue)) border-box; border: 2px solid transparent; }
+.teaser:hover { color: var(--text); }
+.teaser-head { display: grid; gap: .35rem; }
+.teaser-head b { font: 800 1.4rem/1.15 var(--display); letter-spacing: -.02em; }
+.teaser-go { font-weight: 700; color: var(--blue-hi); }
+.teaser:hover .teaser-go { text-decoration: underline; text-underline-offset: .25em; }
+.summary dl { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.summary dl > div { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.summary dt { font: 600 .85rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.summary dd { margin: .3rem 0 0; font: 800 1.3rem/1.2 var(--display); letter-spacing: -.02em; }
+main > section.summary { padding-top: 0; }
+
+/* Recorrido */
+.tour-hero { gap: 1.25rem; }
+.tour-hero h1 { font-size: clamp(2.5rem, 10vw, 5.5rem); }
+.syn-bar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.syn-play { white-space: nowrap; }
+.syn-progress { flex: 1; height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.syn-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--purple), var(--blue)); }
+.syn.playing .syn-progress i { animation: progress 7s linear both; }
+@keyframes progress { to { width: 100%; } }
+.syn-body { position: relative; }
+.syn-lines { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.syn-lines path { fill: none; stroke: var(--line); stroke-width: 2; }
+.syn-lines .on { stroke-width: 3; }
+.syn-lines .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .7s ease-out forwards; }
+.syn-lines .flow { stroke: #fff; stroke-opacity: .85; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .004 .05; animation: flow 1.4s linear .7s infinite both; }
+.syn-lines .dot { fill: #fff; filter: drop-shadow(0 0 6px var(--blue-hi)); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes flow { from { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: -.054; opacity: 1; } }
+.syn-groups { position: relative; display: grid; gap: 1.75rem; }
+.syn-project { position: relative; background: var(--panel); border: 2px solid var(--line); border-radius: 1rem; padding: .9rem 1rem; transition: border-color .3s; }
+.syn-project.on { border-color: var(--purple); }
+.syn-project h3 { font-size: 1.2rem; }
+.syn-project p { margin-top: .35rem; font-size: .95rem; color: var(--soft); }
+.syn-project .tech { color: var(--purple-hi); font-size: .85rem; }
+.syn-stops { display: grid; gap: .6rem; padding: .9rem 0 0 2.25rem; }
+.syn-stop { position: relative; display: block; width: 100%; text-align: left; font: 700 1rem/1.3 "Red Hat Text", system-ui, sans-serif; color: var(--text);
+  background: var(--black); border: 2px solid var(--line); border-radius: .8rem; padding: .75rem 1rem; transition: border-color .3s, background .3s; }
+button.syn-stop { cursor: pointer; }
+button.syn-stop:hover { border-color: #4A4A66; }
+.syn-stop.on { border-color: var(--blue); background: #0B1230; }
+.syn-detail { position: relative; margin-top: .75rem; background: var(--panel); border-radius: 1.25rem; padding: 1.4rem 1.2rem;
+  background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(135deg, var(--purple), var(--blue)) border-box; border: 2px solid transparent; }
+.syn-detail.in { animation: detail .45s ease-out both; }
+@keyframes detail { from { opacity: 0; transform: translateY(.5rem); } }
+.syn-detail h3 { font-size: clamp(1.6rem, 6vw, 2.2rem); margin: .5rem 0 1rem; }
+.syn-detail h4 { font: 700 .85rem var(--mono); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .4rem; color: var(--soft); }
+.ps { display: grid; gap: .75rem; margin-top: 1.25rem; }
+.ps > div { border-radius: .8rem; padding: 1rem; background: var(--black); border-left: 4px solid; }
+.prob { border-color: var(--bad) !important; }
+.prob h4 { color: var(--bad); }
+.sol { border-color: var(--purple-hi) !important; }
+.sol h4 { color: var(--purple-hi); }
+.syn-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+/* Vista previa: compacta */
+.syn--v .syn-groups { gap: .9rem; }
+.syn--v .syn-project { padding: .55rem .8rem; border-radius: .7rem; }
+.syn--v .syn-project h3 { font-size: 1rem; }
+.syn--v .syn-project .tech { display: none; }
+.syn--v .syn-stops { gap: .35rem; padding-top: .45rem; }
+.syn--v .syn-stop { font-size: .9rem; font-weight: 500; padding: .4rem .7rem; border-width: 1px; border-radius: .55rem; }
+.syn--v .syn-stop.on { border-width: 1px; }
+
 .contact { border-top: 2px solid var(--blue); padding-block: 4rem; }
 .contact h2 { font-size: clamp(2.3rem, 9.5vw, 4.5rem); font-weight: 900; margin-bottom: 1rem; }
 .mail { font: 800 clamp(1.2rem, 5.6vw, 2.1rem) var(--display); margin-top: 1.5rem; max-width: none; overflow-wrap: anywhere; }
@@ -114,5 +183,15 @@ main > section:not(.hero) { padding-top: 5rem; }
   .block { padding: 2.25rem; }
   .b-tools { grid-column: 1 / -1; grid-template-columns: 3fr 2fr; }
   .edu { grid-template-columns: 3fr 2fr; }
+  .home-hero { grid-template-columns: 1.25fr 1fr; align-items: center; gap: 4rem; }
+  .home-hero h1 { font-size: clamp(3rem, 5.6vw, 5rem); }
+  .summary dl { grid-template-columns: repeat(4, 1fr); column-gap: 2rem; }
+  .ps { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #steps.run li { animation: none; } }
+@media (min-width: 64rem) {
+  .syn:not(.syn--v) .syn-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 4rem; align-items: start; }
+  .syn:not(.syn--v) .syn-group { display: grid; grid-template-columns: 15rem 1fr; gap: 4rem; align-items: center; }
+  .syn:not(.syn--v) .syn-stops { padding: 0; }
+  .syn:not(.syn--v) .syn-detail { position: sticky; top: 1.5rem; margin: 0; padding: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #steps.run li { animation: none; } .syn-detail.in, .syn.playing .syn-progress i { animation: none; } }

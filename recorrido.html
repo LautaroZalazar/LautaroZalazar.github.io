@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorrido · Lautaro Zalazar, desarrollador full stack</title>
+<meta name="description" content="Recorrido por implementaciones y problemas resueltos por Lautaro Zalazar, desarrollador full stack.">
+<meta property="og:title" content="Lautaro Zalazar, desarrollador full stack">
+<meta property="og:description" content="Experiencia, tecnologías, formación y un módulo de ventas para probar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lautarozalazar.github.io/recorrido.html">
+<meta name="theme-color" content="#050508">
+<link rel="icon" href="favicon.svg?v=9de3f57c" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800;900&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=9de3f57c">
+<script>
+  // Idioma: ?lang=es|en, luego la última elección, luego el navegador.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    var l = q || s || (navigator.language || 'es').slice(0, 2);
+    document.documentElement.lang = l === 'es' ? 'es' : 'en';
+  })();
+</script>
+</head>
+<body data-page="tour">
+<a class="skip" href="#main"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="top wrap">
+  <a class="name" href="./">Lautaro Zalazar</a>
+  <nav aria-label="Secciones / Sections">
+    <a href="./"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+    <a href="./#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
+    <a href="#demo"><span lang="es">Simulación</span><span lang="en">Simulation</span></a>
+    <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+  </nav>
+  <div class="langs" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" lang="es-AR">Español</button>
+    <button type="button" data-lang="en" lang="en-US">English</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero tour-hero wrap">
+    <p class="kicker"><span lang="es">Recorrido</span><span lang="en">Tour</span></p>
+    <h1>
+      <span lang="es">Problemas <em class="back">reales</em>, y cómo los <em class="front">resolví</em>.</span>
+      <span lang="en"><em class="back">Real</em> problems, and how I <em class="front">solved</em> them.</span>
+    </h1>
+    <p class="lead"><span lang="es">Ocho partes de tres sistemas en los que trabajé, con el problema que apareció en cada una. Elegí solo partes que hice yo. Como el código es de los clientes, no muestro nombres ni código.</span><span lang="en">Eight parts of three systems I worked on, each with the problem that came up. I picked only parts I built myself. The code belongs to the clients, so I show no names or code.</span></p>
+  </section>
+
+  <section class="wrap" aria-label="Cuadro del recorrido">
+    <div class="syn" data-syn data-mode="full"></div>
+    <noscript><p class="hint"><span lang="es">Activá JavaScript para ver el recorrido.</span><span lang="en">Turn on JavaScript to see the tour.</span></p></noscript>
+  </section>
+
+  <section id="demo" class="wrap" aria-labelledby="demo-title">
+    <h2 id="demo-title" class="big"><span lang="es">Probá las reglas de ventas</span><span lang="en">Try the sales rules</span></h2>
+    <p class="hint sub"><span lang="es">Recreé acá las reglas de un módulo de ventas que programé para un comercio. Es una simulación en tu navegador, con datos de ejemplo.</span><span lang="en">Here I recreated the rules of a sales module I built for a retail business. It is a simulation in your browser, with sample data.</span></p>
+    <div class="demo">
+    <form class="panel screen" id="till">
+      <h3><span lang="es">Lo que ve el vendedor</span><span lang="en">What the seller sees</span></h3>
+      <p class="hint"><span lang="es">Registrá una venta con estos datos de ejemplo.</span><span lang="en">Record a sale with this sample data.</span></p>
+      <div id="items"></div>
+      <label class="check"><input type="checkbox" id="discount"> <span lang="es">Aplicar 10% de descuento</span><span lang="en">Apply a 10% discount</span></label>
+      <p class="error" id="error" role="alert"></p>
+      <div class="actions">
+        <button class="btn" type="submit"><span lang="es">Registrar venta</span><span lang="en">Record sale</span></button>
+        <button class="plain" type="button" id="restock"><span lang="es">Reponer stock</span><span lang="en">Restock</span></button>
+      </div>
+    </form>
+    <div class="panel server">
+      <h3><span lang="es">Lo que hace el backend</span><span lang="en">What the backend does</span></h3>
+      <p class="hint"><span lang="es">Cada paso corre solo si el anterior salió bien.</span><span lang="en">Each step runs only if the previous one succeeded.</span></p>
+      <ol id="steps" aria-live="polite"></ol>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto" class="contact">
+  <div class="wrap">
+    <h2><span lang="es">Hablemos</span><span lang="en">Let’s talk</span></h2>
+    <p>
+      <span lang="es">Podés escribirme en español o en inglés.</span><span lang="en">You can write to me in Spanish or English.</span>
+    </p>
+    <p class="mail"><a href="mailto:lautyzalazar10@gmail.com">lautyzalazar10@gmail.com</a></p>
+    <p class="actions">
+      <a href="https://www.linkedin.com/in/lautaroezalazar/">LinkedIn</a>
+      <a href="https://github.com/LautaroZalazar">GitHub</a>
+    </p>
+  </div>
+</footer>
+<script src="app.js?v=9de3f57c"></script>
+<script src="tour.js?v=9de3f57c"></script>
+</body>
+</html>

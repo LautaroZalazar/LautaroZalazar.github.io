@@ -1,6 +1,25 @@
 // Simulación de un módulo de ventas: valida el stock, calcula el total,
 // guarda la venta y registra un movimiento por cada variante.
+// Idioma: los botones cambian html[lang], el título y avisan con el evento "langchange".
 (() => {
+  const TITLE = { es: 'Lautaro Zalazar, desarrollador full stack', en: 'Lautaro Zalazar, full-stack developer' };
+  const page = document.body.dataset.page === 'tour' ? { es: 'Recorrido · ', en: 'Tour · ' } : { es: '', en: '' };
+  const apply = () => {
+    const l = document.documentElement.lang;
+    document.title = page[l] + TITLE[l];
+    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  };
+  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+    document.documentElement.lang = b.dataset.lang;
+    try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+    apply();
+    document.dispatchEvent(new Event('langchange'));
+  }));
+  apply();
+})();
+
+(() => {
+  if (!document.getElementById('till')) return;
   const T = {
     es: { left: 'Stock', low: 'Stock bajo', less: 'Quitar uno de', more: 'Agregar uno de', recv: 'Recibe la venta', check: 'Valida el stock', calc: 'Calcula el total', save: 'Guarda la venta', move: 'Actualiza el stock', units: n => n === 1 ? '1 unidad' : `${n} unidades`, ok: 'Alcanza para todos los productos', calcD: (s, d) => `${s} menos ${d} de descuento`, skip: 'No se ejecuta', wait: 'Esperando una venta',
       empty: 'Agregá al menos un producto.', noStock: (n, q) => `No hay stock suficiente de ${n}. Quedan ${q}.`, after: (n, q, r) => `${n}: −${q}, quedan ${r}`,
@@ -41,8 +60,6 @@
 
   function render() {
     const l = lang(), t = T[l];
-    document.title = t.title;
-    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     const active = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
     $('items').innerHTML = items.map(i => `<div class="item"><div>${i.name[l]}<small>${money(i.price)}. ${i.stock <= i.min ? `<span class="low">${t.low}: ${i.stock}</span>` : `${t.left}: ${i.stock}`}</small></div>
       <div class="qty"><button type="button" data-k="${i.id}-" aria-label="${t.less}: ${i.name[l]}">−</button><output>${i.qty}</output><button type="button" data-k="${i.id}+" aria-label="${t.more}: ${i.name[l]}">+</button></div></div>`).join('');
@@ -73,11 +90,7 @@
     $('steps').classList.toggle('run', ran);
   });
   $('restock').addEventListener('click', () => { items = catalog(); sale = null; error = null; render(); });
-  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
-    document.documentElement.lang = b.dataset.lang;
-    try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
-    render();
-  }));
+  document.addEventListener('langchange', render);
 
   items[0].qty = 2; items[2].qty = 1; record(); items[0].qty = 1; render();
 })();
