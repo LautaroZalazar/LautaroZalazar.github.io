@@ -1,12 +1,12 @@
-// Versión para el navegador de las reglas del módulo de ventas de DyM:
-// valida stock, calcula el total y registra un movimiento por cada variante.
+// Simulación de un módulo de ventas: valida el stock, calcula el total,
+// guarda la venta y registra un movimiento por cada variante.
 (() => {
   const T = {
-    es: { left: 'Stock', low: 'Bajo mínimo', less: 'Quitar uno de', more: 'Agregar uno de', sub: 'Subtotal', disc: 'Descuento 10%', total: 'Total',
-      empty: 'Agregá al menos un producto.', noStock: (n, q) => `No hay stock suficiente de ${n}. Quedan ${q}.`, after: 'quedan', none: 'Stock repuesto. Todavía no hay movimientos.', noSale: 'Registrá una venta para ver el comprobante.',
+    es: { left: 'Stock', low: 'Stock bajo', less: 'Quitar uno de', more: 'Agregar uno de', recv: 'Recibe la venta', check: 'Valida el stock', calc: 'Calcula el total', save: 'Guarda la venta', move: 'Actualiza el stock', units: n => n === 1 ? '1 unidad' : `${n} unidades`, ok: 'Alcanza para todos los productos', calcD: (s, d) => `${s} menos ${d} de descuento`, skip: 'No se ejecuta', wait: 'Esperando una venta',
+      empty: 'Agregá al menos un producto.', noStock: (n, q) => `No hay stock suficiente de ${n}. Quedan ${q}.`, after: (n, q, r) => `${n}: −${q}, quedan ${r}`,
       title: 'Lautaro Zalazar, desarrollador full stack' },
-    en: { left: 'In stock', low: 'Below minimum', less: 'Remove one', more: 'Add one', sub: 'Subtotal', disc: '10% discount', total: 'Total',
-      empty: 'Add at least one product.', noStock: (n, q) => `Not enough stock for ${n}. ${q} left.`, after: 'left', none: 'Stock refilled. No movements yet.', noSale: 'Record a sale to see the receipt.',
+    en: { left: 'In stock', low: 'Low stock', less: 'Remove one', more: 'Add one', recv: 'Receives the sale', check: 'Checks stock', calc: 'Calculates the total', save: 'Saves the sale', move: 'Updates stock', units: n => n === 1 ? '1 unit' : `${n} units`, ok: 'Enough for every product', calcD: (s, d) => `${s} minus ${d} discount`, skip: 'Does not run', wait: 'Waiting for a sale',
+      empty: 'Add at least one product.', noStock: (n, q) => `Not enough stock for ${n}. ${q} left.`, after: (n, q, r) => `${n}: −${q}, ${r} left`,
       title: 'Lautaro Zalazar, full-stack developer' }
   };
   const catalog = () => [
@@ -15,20 +15,24 @@
     { id: 'jea', name: { es: 'Jean azul, 42', en: 'Blue jeans, 42' }, price: 55000, stock: 4, min: 2, qty: 0 }
   ];
   const $ = id => document.getElementById(id);
-  let items = catalog(), seq = 1041, sale = null, error = null;
+  let items = catalog(), seq = 1041, sale = null, error = null; // sale: última venta aceptada o rechazada
   const lang = () => document.documentElement.lang;
   const money = n => new Intl.NumberFormat(lang() === 'es' ? 'es-AR' : 'en-US', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n);
-  const row = (a, b, cls = '') => `<div class="row ${cls}"><span>${a}</span><span>${b}</span></div>`;
 
   function record() {
     const chosen = items.filter(i => i.qty > 0);
     if (!chosen.length) { error = { key: 'empty' }; return false; }
     const short = chosen.find(i => i.stock < i.qty);
-    if (short) { error = { key: 'noStock', item: short }; return false; }
+    const units = chosen.reduce((s, i) => s + i.qty, 0);
+    if (short) {
+      error = { key: 'noStock', item: short, left: short.stock };
+      sale = { rejected: error, units };
+      return true;
+    }
     const subtotal = chosen.reduce((s, i) => s + i.price * i.qty, 0);
     const discount = $('discount').checked ? Math.round(subtotal * 0.1) : 0;
     chosen.forEach(i => { i.stock -= i.qty; });
-    sale = { n: ++seq, subtotal, discount, total: subtotal - discount,
+    sale = { n: ++seq, units, subtotal, discount, total: subtotal - discount,
       lines: chosen.map(i => ({ name: i.name, qty: i.qty, price: i.price, after: i.stock })) };
     items.forEach(i => { i.qty = 0; });
     error = null;
@@ -43,23 +47,30 @@
     $('items').innerHTML = items.map(i => `<div class="item"><div>${i.name[l]}<small>${money(i.price)}. ${i.stock <= i.min ? `<span class="low">${t.low}: ${i.stock}</span>` : `${t.left}: ${i.stock}`}</small></div>
       <div class="qty"><button type="button" data-k="${i.id}-" aria-label="${t.less}: ${i.name[l]}">−</button><output>${i.qty}</output><button type="button" data-k="${i.id}+" aria-label="${t.more}: ${i.name[l]}">+</button></div></div>`).join('');
     if (active) { const b = document.querySelector(`[data-k="${active}"]`); if (b) b.focus(); }
-    $('error').textContent = !error ? '' : error.key === 'empty' ? t.empty : t.noStock(error.item.name[l], error.item.stock);
-    $('num').textContent = sale ? `${l === 'es' ? 'N.º' : 'No.'} ${sale.n}` : '';
-    $('order').innerHTML = sale ? sale.lines.map(x => row(`${x.qty} × ${x.name[l]}`, money(x.qty * x.price))).join('')
-      + (sale.discount ? row(t.sub, money(sale.subtotal)) + row(t.disc, '−' + money(sale.discount)) : '') + row(t.total, money(sale.total), 'total') : t.noSale;
-    $('moves').innerHTML = sale ? sale.lines.map(x => row(x.name[l], `−${x.qty}, ${t.after} ${x.after}`.replace(/(−\d+), left (\d+)/, '$1, $2 left'))).join('') : t.none;
+    $('error').textContent = !error ? '' : error.key === 'empty' ? t.empty : t.noStock(error.item.name[l], error.left);
+    const step = (state, title, ...lines) => `<li class="${state}"><b>${title}</b>${lines.map(x => `<span>${x}</span>`).join('')}</li>`;
+    const names = [t.recv, t.check, t.calc, t.save, t.move];
+    let out;
+    if (!sale) out = names.map((n, i) => step('idle', n, ...(i ? [] : [t.wait])));
+    else if (sale.rejected) out = [step('done', names[0], t.units(sale.units)),
+      step('fail', names[1], t.noStock(sale.rejected.item.name[l], sale.rejected.left)), ...names.slice(2).map(n => step('idle', n, t.skip))];
+    else out = [step('done', names[0], t.units(sale.units)), step('done', names[1], t.ok),
+      step('done', names[2], `<strong>${money(sale.total)}</strong>`, ...(sale.discount ? [t.calcD(money(sale.subtotal), money(sale.discount))] : [])),
+      step('done', names[3], `${l === 'es' ? 'N.º' : 'No.'} ${sale.n}`),
+      step('done', names[4], ...sale.lines.map(x => t.after(x.name[l], x.qty, x.after)))];
+    $('steps').innerHTML = out.join('');
   }
 
   $('items').addEventListener('click', e => {
     const k = e.target.dataset.k; if (!k) return;
     const i = items.find(x => x.id === k.slice(0, 3));
     i.qty = Math.min(9, Math.max(0, i.qty + (k.endsWith('+') ? 1 : -1)));
-    error = null; render();
+    error = null; $('steps').classList.remove('run'); render();
   });
   $('till').addEventListener('submit', e => {
     e.preventDefault();
-    const ok = record(); render();
-    if (ok) { const s = $('slips'); s.classList.remove('print'); void s.offsetWidth; s.classList.add('print'); }
+    const ran = record(); render();
+    $('steps').classList.toggle('run', ran);
   });
   $('restock').addEventListener('click', () => { items = catalog(); sale = null; error = null; render(); });
   document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
