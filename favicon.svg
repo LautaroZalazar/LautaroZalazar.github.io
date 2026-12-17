@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>LZ</title>
+  <rect width="32" height="32" rx="7" fill="#050508"/>
+  <g fill="none" stroke-width="4" stroke-linejoin="round">
+    <path d="M6 6.5V24H13" stroke="#A15CFF"/>
+    <path d="M14 8.5H25.5L16.5 24H27.5" stroke="#3B74FF"/>
+  </g>
+</svg>
